@@ -71,11 +71,9 @@ export default function App() {
     };
 
     loadDocuments();
-    const intervalId = window.setInterval(loadDocuments, 15000);
 
     return () => {
       isActive = false;
-      window.clearInterval(intervalId);
     };
   }, []);
 
