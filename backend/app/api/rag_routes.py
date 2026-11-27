@@ -1,5 +1,7 @@
 """API routes for PDF utilities and retrieval."""
 
+import logging
+
 from fastapi import APIRouter, HTTPException
 
 from app.core.config import PDF_DIR
@@ -13,6 +15,7 @@ from app.services.rag_service import (
 from app.services.retriever_service import ingest_from_pdfs, retrieve_chunks
 from app.utils.pdf_loader import list_pdf_names
 
+logger = logging.getLogger(__name__)
 router = APIRouter(tags=["RAG"])
 
 
@@ -56,7 +59,10 @@ async def chat(
     """Generate a tourism chatbot response."""
     try:
         return generate_rag_response(request.message)
+    except HTTPException:
+        raise
     except Exception as error:
+        logger.exception("Error handling /chat request")
         raise HTTPException(
             status_code=500,
             detail=str(error),
